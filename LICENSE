@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope: this licence covers the source code in this repository. It does not
-cover the manuscript (manuscript/main_bibm2026.tex and its PDFs) or the paper's
-figures, which are IEEE-copyrighted material, and it grants no rights to the
-SHAPE or DEAP datasets, which are not included and remain under their own
-access terms.
