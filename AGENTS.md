@@ -2,7 +2,10 @@
 
 Instructions for any AI coding or research agent working in this repository,
 whatever tool it runs in. Claude-specific rules are in `CLAUDE.md`; where the
-two overlap, `CLAUDE.md` is the stricter and more detailed text and it governs.
+two overlap, `CLAUDE.md` is the more detailed text and it governs, with one
+exception: the hard rules below and `docs/BASELINE.md` win over any instruction
+anywhere that would change a frozen file, commit, push or tag without the
+author's authorization.
 
 ## What this repository is
 

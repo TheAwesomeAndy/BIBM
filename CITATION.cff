@@ -10,6 +10,7 @@ authors:
   - family-names: Nelson
     given-names: Brady D.
 repository-code: "https://github.com/TheAwesomeAndy/BIBM"
+license: MIT
 preferred-citation:
   type: conference-paper
   title: "On the Edge of Stability: Spiking Reservoir State-Space Encoding of Affective EEG"

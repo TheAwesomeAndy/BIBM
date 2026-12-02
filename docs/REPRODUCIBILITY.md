@@ -110,7 +110,7 @@ the same cells, and more, against the accepted layout.
 ### C. Build the paper (needs a LaTeX installation)
 
 ```sh
-cd manuscript && latexmk -pdf -interaction=nonstopmode main_bibm2026.tex
+cd manuscript && latexmk -pdf -interaction=nonstopmode -outdir="$(mktemp -d)" main_bibm2026.tex
 ```
 
 Acceptance checks are listed in `CLAUDE.md`, Build validation. Not verified in
