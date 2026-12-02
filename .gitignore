@@ -26,19 +26,9 @@ clinical/
 *subject*.csv
 *SHAPE*
 
-# Harness run outputs (ephemeral, regenerated each run).
-# The memory journal is kept out of the public repository (author decision,
-# 2026-12-02); the author holds it privately.
-harness/memory/memory.jsonl
-# Per-run history and generated reports are ignored too.
-harness/reports/*.json
-harness/reports/*.jsonl
-harness/reports/*.log
-harness/reports/*.txt
-harness/reports/*.md
 __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Reviewer-response working notes: peer reviews are confidential; keep local unless the repo is private.
+# Reviewer-response working notes: peer reviews are confidential.
 submission/

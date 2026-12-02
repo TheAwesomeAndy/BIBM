@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-"""Export every table value in the paper from the aggregate JSON, and build the table gate.
+"""Export every table value in the paper from the aggregate JSON.
 
 Writes
   outputs/aggregate/paper_values.csv   one row per table cell: table,row,column,value
-  harness/table_manifest.yaml          JSON-compatible manifest for scripts/check_table_manifest.py
 and prints the LaTeX table rows, formatted exactly as they must appear in the manuscript.
-
-Each manifest entry checks (a) the CSV value against the manuscript value within rounding
-tolerance and (b) that the full LaTeX row containing the cell is present in the manuscript,
-so a hand edit that drifts from the data fails the gate.
+tests/test_manuscript_tables.py checks every cell against the manuscript.
 
 Sources: e5_controls.json (Table I), e2_trainonly_pca_fills.json (Table II),
 e4_signal_perturbations.json + e3_eegnet_signal.json (Table III).
@@ -120,20 +116,7 @@ def main():
             for row, _tex, vals in rows:
                 for col, v in vals.items():
                     w.writerow([tab, row, col, f"{v:.6f}"])
-    manifest = {"tables": []}
-    for tab, rows in t.items():
-        matches = []
-        for row, tex, vals in rows:
-            for col, v in vals.items():
-                shown = f"{v:+.3f}" if col == "ERP_minus_Res" else f3(v)
-                matches.append({"label": f"{row}.{col}",
-                                "csv_row": {"table": tab, "row": row, "column": col},
-                                "csv_column": "value", "manuscript_value": shown,
-                                "required_text": tex, "tolerance": 0.0006})
-        manifest["tables"].append({"name": tab, "latex_file": TEX,
-                                   "csv_file": str(csv_path.relative_to(ROOT)), "matches": matches})
-    (ROOT / "harness" / "table_manifest.yaml").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"[export] wrote {csv_path.relative_to(ROOT)} and harness/table_manifest.yaml")
+    print(f"[export] wrote {csv_path.relative_to(ROOT)}")
     for tab, rows in t.items():
         print(f"\n% {tab}")
         for _row, tex, _vals in rows:

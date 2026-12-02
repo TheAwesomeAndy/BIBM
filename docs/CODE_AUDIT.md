@@ -1,25 +1,10 @@
 # Camera-ready code audit (2026-10-01)
 
 Scope: every script that produces a number, table, or figure in
-`manuscript/main_bibm2026.tex`, the methods text that describes them, and the
-research harness installed from the audit repository. Paper: BIBM 2026 Doctoral
+`manuscript/main_bibm2026.tex`, and the methods text that describes them. Paper: BIBM 2026 Doctoral
 Forum S60204 (accepted), camera-ready revision.
 
-## 1. Harness (audit repository) sync
-
-- Installed harness compared file by file with
-  `TheAwesomeAndy/myResearchAssitantHarness@b549c07`: `papercheck/` 20/20,
-  `.claude/` 20/20, `tools/`, `makefiles/`, `playbooks/`, and all 19 harness
-  scripts byte-identical. Differences: `harness/papercheck.toml` (project
-  configuration) and `harness/memory/memory.jsonl` (project state), both expected.
-- Harness self-tests: unit tests 140/140 pass; fixture suite 69/70.
-- **Bug found and fixed (`scripts/verify_latex.py`):** latexmk/pdflatex ran with
-  `cwd` set to the manuscript's directory but received the caller-relative path, so
-  any manuscript in a subdirectory (including this repo's
-  `manuscript/main_bibm2026.tex` and the harness's own `good_latex_build` fixture)
-  could not be built by the harness's LaTeX gate or its `make` target. The fix
-  passes the bare file name. After the fix: fixtures 70/70, unit tests 140/140, and
-  the gate builds this manuscript. The same fix should be applied upstream.
+Section 1 was removed on 2026-12-02. Section numbers are kept so that references to them stay valid.
 
 ## 2. Analysis code against the paper
 
@@ -37,7 +22,7 @@ Forum S60204 (accepted), camera-ready revision.
 | A10 | Training-set reservoir codes in `experiment2_rawsignal.py` were embedded with `PCA.fit_transform`, test codes with `PCA.transform`; with the randomized SVD solver these differ slightly (clean reservoir BA 0.480 vs 0.487 with `transform` for both). | minor inconsistency | E4 embeds train and test with `transform`. |
 | A11 | Proposition 1 called the reservoir code "mean-centered (μ = 0)". With a PCA basis shared across electrodes only the pooled mean is zero; per-feature means are near zero. | overstatement | Text says near-centered; the measured mean \|μ\|/σ per encoder is reported (E5). |
 | A12 | "BSC₁ matches BSC₆ within the subject-level interval" had no subject-level computation behind it. | unsupported claim | Computed at subject level (E5). |
-| A13 | Author wording rules (memory journal #16) were violated in 9 places in the July text. | style rule | Fixed; `analysis/check_author_wording.py` now enforces them. |
+| A13 | Author wording rules were violated in 9 places in the July text. | style rule | Fixed; `analysis/check_author_wording.py` now enforces them. |
 | A14 | One-fold check that the feature-coordinate fill is applied (reservoir, ρ = 0.9): 37/129 (zero) and 38/129 (mean) test predictions change; mean \|Δlogit\| ≈ 0.87 vs mean \|logit\| ≈ 1.69. Aggregate BA nonetheless barely moves because each observation is scored under five partitions with different dropped electrodes. | — | verified, not a bug |
 | A15 | kNN fill can score above the clean encoder (reservoir 0.537 at 50% dropout vs 0.487 clean; band-power 0.504 vs 0.494). `KNNImputer` is fitted on the training subjects only and uses no labels, so this is not leakage: each filled block is the average of ten training neighbours chosen on the retained coordinates, which adds content (a smoother) rather than moving the origin. | interpretation | Stated in the text; kNN gains are not read as robustness, and Proposition 1 is tested on the two constant fills only. |
 | A16 | E3 was launched from `scripts/` before the code moved to `analysis/`. The cached bytecode of its imported `perturbations` module records a source of 2769 bytes, identical to the committed version (dbd1557); the committed `analysis/` copy differs only by one character in a docstring path. | provenance | verified |
@@ -72,13 +57,9 @@ identical to full floating-point precision):
 
 ## 4. Gates now in place
 
-- `python analysis/check_author_wording.py` — author wording rules.
-- `python scripts/check_table_manifest.py harness/table_manifest.yaml` — every
-  table cell in the paper against `outputs/aggregate/paper_values.csv`
-  (written by `analysis/export_paper_values.py`).
-- `python scripts/verify_latex.py manuscript/main_bibm2026.tex` — build (fixed).
-- `python -m papercheck manuscript/main_bibm2026.tex` — harness quality gates
-  (PASS; remaining warnings: 5-sentence abstract against a 4-sentence playbook,
-  7 author-approved keywords against a 4–6 default, Related Work before Methods).
+- `python analysis/check_author_wording.py`: author wording rules.
+- Every table cell in the paper is checked against the aggregate outputs by
+  `tests/test_manuscript_tables.py` (values written to
+  `outputs/aggregate/paper_values.csv` by `analysis/export_paper_values.py`).
 - Body length: the References heading must start no later than page 7; the body
   (through Data Availability) ends on page 6.

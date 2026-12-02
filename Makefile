@@ -1,12 +1,6 @@
-# Project entry points. The imported harness makefiles are included unchanged;
-# the variables below point them at this project's manuscript
-# (docs/HARNESS_OVERRIDES.md, item 4).
+# Project entry points.
 
 PYTHON ?= python3
-MAIN_TEX := manuscript/main_bibm2026.tex
-CSV_DIR := outputs/aggregate
-
-include makefiles/ManuscriptHarness.mk
 
 .PHONY: check test test-fast baseline wording
 

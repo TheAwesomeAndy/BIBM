@@ -1,9 +1,7 @@
 # Paper analysis code (BIBM 2026 Doctoral Forum, paper S60204)
 
 This folder holds the code that produces every number, table, and figure in
-`manuscript/main_bibm2026.tex`. It is separate from the research harness
-(`scripts/`, `papercheck/`, `harness/`, `tools/`, `makefiles/`, `playbooks/`,
-`.claude/`), which is synced from the audit repository (see the top-level README).
+`manuscript/main_bibm2026.tex`.
 
 All scripts read restricted data **locally** and write only aggregate,
 de-identified JSON to `outputs/aggregate/` (or a figure PDF). Nothing
@@ -78,8 +76,7 @@ output override. Do not run them in this working tree
 (`docs/EXPERIMENT_REGISTRY.md`, Figures).
 
 Then build the paper into a scratch directory (`manuscript/BUILD.md`) and run
-`make test`. The harness value gate fails on Table II by design
-(`docs/HARNESS_OVERRIDES.md`, item 2).
+`make test`, which checks every table cell against the aggregate outputs.
 
 ## Superseded outputs
 

@@ -1,9 +1,7 @@
 """Every table cell in the accepted manuscript against the aggregate outputs.
 
 Read-only: these tests compare; they never write the manuscript, the outputs,
-or the table manifest. They replace reliance on the harness manifest gate for
-Table II, whose generated rows follow an earlier table layout
-(docs/HARNESS_OVERRIDES.md, item 2).
+or any other file.
 """
 from __future__ import annotations
 

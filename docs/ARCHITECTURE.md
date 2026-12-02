@@ -4,13 +4,13 @@ What each part of the repository does, who owns it, and how the parts depend on
 each other. This describes the tree at the accepted baseline
 (`docs/BASELINE.md`). It is a map, not a redesign.
 
-## Two code bases in one repository
+## Layout
 
-| Owner | Paths | Change policy |
-|---|---|---|
-| **Project** (this paper) | `analysis/`, `outputs/aggregate/`, `manuscript/`, `docs/`, `CLAUDE.md`, `AGENTS.md`, `README.md`, `CITATION.cff` | Governed by `docs/BASELINE.md` |
-| **Imported harness** | `scripts/`, `papercheck/`, `tools/`, `makefiles/`, `playbooks/`, `.claude/`, `harness/policies/`, `harness/task_specs/`, example files in `harness/` | Synced from `TheAwesomeAndy/myResearchAssitantHarness`. Do not edit locally. Project deviations go in `docs/HARNESS_OVERRIDES.md` |
-| **Project state inside the harness tree** | `harness/memory/memory.jsonl`, `harness/papercheck.toml`, `harness/table_manifest.yaml` (generated), `scripts/verify_latex.py` (local bug fix) | Project-owned; listed as deliberate differences in `README.md` |
+| Paths | Change policy |
+|---|---|
+| `analysis/`, `outputs/aggregate/`, `manuscript/` | Frozen accepted baseline, governed by `docs/BASELINE.md` |
+| `experiments/`, `outputs/extensions/` | Post-acceptance extensions (`docs/EXPERIMENT_REGISTRY.md`) |
+| `tests/`, `docs/`, `README.md`, `CITATION.cff`, `LICENSE`, `pyproject.toml`, `Makefile`, `.github/` | Documentation and verification |
 
 ## Data flow
 
@@ -27,7 +27,6 @@ restricted inputs (outside the repo)
               v                                              v
   analysis/make_fig_*.py                          analysis/export_paper_values.py
   -> manuscript/figures/imported/*.pdf            -> outputs/aggregate/paper_values.csv
-                                                  -> harness/table_manifest.yaml
               |                                              |
               +------------> manuscript/main_bibm2026.tex <--+ (checked, not written)
 ```
@@ -69,7 +68,7 @@ import its band-power and ERP-window functions. Do not delete or "clean up" it.
 Rows marked "not interchangeable" must stay separate. Evidence for every
 consolidated row is `tests/test_refactor_equivalence.py` (`docs/BASELINE.md`).
 
-### Execution assumptions an agent must know
+### Execution assumptions
 
 - Data paths come from environment variables with three different fallback
   mechanisms (`docs/REPRODUCIBILITY.md`).
@@ -80,8 +79,7 @@ consolidated row is `tests/test_refactor_equivalence.py` (`docs/BASELINE.md`).
   E3 determinism was observed with that setting (`docs/CODE_AUDIT.md`, section 3).
 - `experiment_controls.py` recovers the fold index as `i % 5` from a flat fold
   list; the order of that list is load-bearing.
-- `export_paper_values.py` overwrites `outputs/aggregate/paper_values.csv` and
-  `harness/table_manifest.yaml`.
+- `export_paper_values.py` overwrites `outputs/aggregate/paper_values.csv`.
 - `make_fig_subject_level.py` has no `main()` and no `__main__` guard: importing
   it writes `manuscript/figures/imported/fig_impute_subj.pdf` unless `FIG_OUT`
   is set. No other script in `analysis/` or `experiments/` wrote a file when
@@ -90,25 +88,17 @@ consolidated row is `tests/test_refactor_equivalence.py` (`docs/BASELINE.md`).
 
 ## Verification layer
 
-| Tool | Owner | Checks |
-|---|---|---|
-| `analysis/check_author_wording.py` | project | Author wording rules (memory entry #16) |
-| `scripts/check_table_manifest.py` + `harness/table_manifest.yaml` | harness + project | Table cells in the manuscript against `paper_values.csv` |
-| `python -m papercheck` | harness | Manuscript structure and language rules |
-| `scripts/verify_latex.py` | harness, locally fixed | LaTeX build |
-| `scripts/check_forbidden_phrases.py`, `tools/check_path_markers.py` | harness | Phrase and path hygiene |
-| `docs/baseline/*.sha256` | project | Accepted artifacts unchanged |
-| `tests/test_refactor_equivalence.py` + `tests/equivalence_driver.py` | project | Working tree against the baseline commit, bitwise, on synthetic input. Needs full git history. About two minutes |
-| `tests/` (`make test`) | project | Baseline integrity, reservoir, perturbations, features, fills, protocol, bootstrap, every cell of Tables I to III, the EEGNet and DEAP outputs against the paper, and the EEGNet (with torch) and DEAP code |
-
-Current gate status, including two gates that fail for known reasons, is in
-`docs/HARNESS_OVERRIDES.md`.
+| Tool | Checks |
+|---|---|
+| `analysis/check_author_wording.py` | Author wording rules for the paper |
+| `docs/baseline/*.sha256` | Accepted artifacts unchanged |
+| `tests/test_refactor_equivalence.py` + `tests/equivalence_driver.py` | Working tree against the baseline commit, bitwise, on synthetic input. Needs full git history. About two minutes |
+| `tests/` (`make test`) | Baseline integrity, reservoir, perturbations, features, fills, protocol, bootstrap, every cell of Tables I to III and the numbers quoted in the text, the EEGNet and DEAP outputs against the paper, and the EEGNet (with torch) and DEAP code |
 
 ## Knowledge layer
 
 | Source | Holds | Authority |
 |---|---|---|
-| `harness/memory/memory.jsonl` (private, not in the public repository since 2026-12-02) | Decisions, lessons, open questions, in time order | The single record of *why*. Other docs link to entries by `#id` and do not restate them |
 | `docs/CODE_AUDIT.md` | Camera-ready audit findings A1 to A21 and reproduction anchors | Historical record, dated 2026-10-01 |
 | `analysis/README.md` | Paper element to script to output map, run order | Authoritative for the accepted paper |
 | `docs/EXPERIMENT_REGISTRY.md` | Per-experiment parameters, outputs, status | Index over the above, plus extension rules |
@@ -122,8 +112,7 @@ Current gate status, including two gates that fail for known reasons, is in
 | `tests/` | Project test suite. Synthetic signals only; reads no restricted data and writes nothing into `outputs/` |
 | `experiments/<ID>/`, `outputs/extensions/<ID>/` | Extension experiments made after acceptance (`docs/EXPERIMENT_REGISTRY.md`). They import `analysis/core.py`; they never write to `outputs/aggregate/` |
 | `tests/golden/synthetic_reservoir.json` | Pinned reservoir outputs of the baseline implementation on the synthetic fixture |
-| `Makefile` | `make check` runs checksums, the wording gate, and the tests. Includes the harness makefile with this project's manuscript path |
+| `Makefile` | `make check` runs checksums, the wording gate, and the tests |
 | `.github/workflows/tests.yml` | Runs `make check` on push and pull request |
 
-The harness's own unit tests and fixtures live in the upstream harness
-repository and are not installed here. There is still no Python package.
+There is no Python package.
