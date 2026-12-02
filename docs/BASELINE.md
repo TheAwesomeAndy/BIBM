@@ -52,7 +52,12 @@ synthetic input, and requires bitwise-equal results. Result on 2026-11-21:
 141 of 141 outputs equal.
 
 Limit: the comparison uses synthetic signals. Equivalence on the restricted
-EEG data has not been shown, because that data was not reachable. Five kinds
+EEG data was not shown on 2026-11-21, because that data was not reachable.
+Historical, 2026-11-22 (memory entry #54, not re-run since): with the data
+reachable, `regen_reservoir_embedding.py` printed the 0.4626 anchor and
+`MATCH` on the refactored code, and X01 reproduced the E5 reservoir and
+ERP-window values through `core`. The E1, E2, E4 and E5 drivers have not been
+re-run on the refactored code. Five kinds
 of script were not edited by the refactor: `experiment_eegnet_signal.py`,
 `deap_replication.py`, the figure scripts, `experiment_controls.py`, and
 `experiment_signal_perturbations.py`. The EEGNet and DEAP scripts are

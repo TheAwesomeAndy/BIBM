@@ -139,7 +139,7 @@ The reservoir embedding's PCA basis is unsupervised (fit without labels). The su
 | Train-only PCA per fold (camera-ready default)   |                  0.487 [0.447, 0.523] |
 | Pooled (transductive) PCA, sensitivity check     |                  0.485 [0.447, 0.521] |
 
-The earlier per-fold means (pooled 0.4626, fold-local 0.4652) remain the reproduction anchors in `docs/CODE_AUDIT.md`.
+The earlier per-fold means (pooled 0.4626, fold-local 0.4652) remain the reproduction anchors. Both are rows of `outputs/aggregate/phaseB_reproduction_summary.csv`, and `docs/CODE_AUDIT.md`, section 3, records the reproduction of 0.4626.
 
 Required interpretation:
 

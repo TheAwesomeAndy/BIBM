@@ -11,7 +11,7 @@ rules for adding experiments.
 - **sensitivity**: reported in the paper as a check, not a main result. Frozen.
 - **superseded**: output kept for provenance; the paper does not depend on it.
 - **legacy**: output with no committed generating script.
-- **extension**: created after acceptance. None exist yet.
+- **extension**: created after acceptance. One exists: X01-2026-11 (below).
 
 ## Shared protocol (all SHAPE experiments)
 
@@ -81,15 +81,17 @@ policy).
 | `deap_replication.json` | legacy | Replaced by `deap_replication_v2.json` |
 | `controls_extra.json`, `controls_impute.json`, `controls_impute2.json`, `controls_raw.json`, `controls_stats.json`, `controls_v2.json`, `controls_summary.csv` | legacy | No committed script (A5) |
 | `eegnet.json`, `eegnet_aug.json` | legacy | No committed script; replaced by E3 |
-| `phaseB_reproduction_summary.csv` | legacy | No committed script and no reference elsewhere in the repository |
+| `phaseB_reproduction_summary.csv` | legacy | No committed script. Its rows `A1_clean_globalPCA` (0.4626) and `A1_clean_foldlocalPCA` (0.4652) are the per-fold means quoted in `CLAUDE.md`, PCA protocol |
 
 Keep all of these. They are provenance.
 
 ## Adding an experiment after acceptance
 
-Not yet exercised. The convention below was approved in the modernization
-plan. No tooling enforces it yet, and the directories it names do not exist
-until the first extension experiment creates them.
+The convention below was approved in the modernization plan and first used by
+X01-2026-11. No tooling enforces it for new experiments.
+`tests/test_x01_extension.py` checks, for X01 only, that the default output
+directory is `outputs/extensions/X01-2026-11/` and, on synthetic files, that
+the output JSON holds no subject identifier of the included subjects.
 
 1. Give it an ID with the prefix `X` and a date, for example `X01-2026-12`.
    Do not reuse `E1` to `E5`.
