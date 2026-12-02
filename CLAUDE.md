@@ -31,7 +31,7 @@ Companion documents: `AGENTS.md` (vendor-neutral agent rules and reading order),
 
 This repo carries the research harness (`scripts/`, `papercheck/`, `harness/`, `.claude/`). Cloud sandboxes are ephemeral: anything not committed and pushed is lost when the session ends.
 
-* The memory journal `harness/memory/memory.jsonl` is the only harness state that accumulates across sessions. It is intentionally tracked in git. **Commit and push it before ending any session**, or lessons/decisions recorded via `scripts/memory.py` are lost.
+* The memory journal `harness/memory/memory.jsonl` is the only harness state that accumulates across sessions. It is intentionally tracked in git. **Ask the author for authorization to commit and push it before the session ends**, or lessons and decisions recorded via `scripts/memory.py` are lost. Never commit or push without that authorization (`AGENTS.md`, hard rule 7).
 * Per-run outputs under `harness/reports/` (papercheck history, generated reports) are git-ignored and do NOT persist. `scripts/self_improve.py` mines that history, so its trend/recurring analysis restarts from empty each cloud session — treat it as within-session only.
 * Run `python3 scripts/memory.py digest` at session start to reload prior knowledge; the papercheck main file is `manuscript/main_bibm2026.tex` (set in `harness/papercheck.toml`).
 
@@ -198,9 +198,7 @@ Never commit:
 * local restricted-data paths,
 * data manifests containing private identifiers.
 
-Only aggregate de-identified summaries may be committed, preferably under:
-
-`outputs/aggregate/`
+Only aggregate de-identified summaries may be committed. Accepted results live in `outputs/aggregate/`, which is frozen. New experiments write under `outputs/extensions/<ID>/` (`docs/EXPERIMENT_REGISTRY.md`).
 
 Before committing, always run a restricted-data check.
 
@@ -227,9 +225,9 @@ Figures must be:
 
 ## Build validation
 
-Before reporting completion, compile:
+Build into a scratch directory, never in place: the committed PDFs are frozen and checksummed (`docs/baseline/results.sha256`).
 
-`latexmk -pdf -interaction=nonstopmode main_bibm2026.tex`
+`latexmk -pdf -interaction=nonstopmode -outdir="$(mktemp -d)" main_bibm2026.tex`
 
 Required checks:
 

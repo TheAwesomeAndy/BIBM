@@ -40,7 +40,7 @@ on the training subjects of each fold unless a script says otherwise.
 
 | Paper element | Script | Output |
 |---|---|---|
-| Fig. 1 (reservoir dynamics; accuracy vs ρ; measured transition) | `make_fig_reservoir_dynamics.py` (needs `e1_rho_sweep.json`) | `manuscript/figures/imported/fig_reservoir_dyn.pdf` |
+| Fig. 1 (reservoir dynamics; accuracy vs ρ; damage-spreading order parameter and its rate-associated crossover ρ*) | `make_fig_reservoir_dynamics.py` (needs `e1_rho_sweep.json`) | `manuscript/figures/imported/fig_reservoir_dyn.pdf` |
 | Spectral-radius sweep (ρ = 0…1.5, ρ = 0 ablation, damage spreading) | `experiment_camera_ready.py e1` | `e1_rho_sweep.json` |
 | Fig. 2 (grand-average affective ERP) | `make_fig_erp.py` | `manuscript/figures/imported/fig_erp.pdf` |
 | Table I (clean BA [CI], macro-F1, macro OvR AUC); permutation null; PCA component count; BSC₁ vs BSC₆; encoder centeredness | `experiment_controls.py` | `e5_controls.json` |
@@ -71,11 +71,15 @@ python analysis/export_paper_values.py               # paper-values CSV for the 
 The pooled-PCA sensitivity check (S1) runs separately:
 `regen_reservoir_embedding.py` (writes the subject-level `.npy` outside the
 repository), then `reanalysis_subject_bootstrap.py`. Two figure helpers need no
-restricted data: `splice_fig_reservoir_dyn_panel_d.py` and
-`upsample_fig_erp_raster.py` (`docs/EXPERIMENT_REGISTRY.md`, Figures).
+restricted data, `splice_fig_reservoir_dyn_panel_d.py` and
+`upsample_fig_erp_raster.py`, but **both rewrite a frozen figure in place**
+(`manuscript/figures/imported/fig_reservoir_dyn.pdf`, `fig_erp.pdf`) and have no
+output override. Do not run them in this working tree
+(`docs/EXPERIMENT_REGISTRY.md`, Figures).
 
-Then build the paper (`manuscript/BUILD.md`) and run the value gate
-(`python scripts/check_table_manifest.py harness/table_manifest.yaml`).
+Then build the paper into a scratch directory (`manuscript/BUILD.md`) and run
+`make test`. The harness value gate fails on Table II by design
+(`docs/HARNESS_OVERRIDES.md`, item 2).
 
 ## Superseded outputs
 
