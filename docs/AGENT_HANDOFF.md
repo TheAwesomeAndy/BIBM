@@ -6,7 +6,8 @@ losing context or corrupting the accepted baseline.
 ## Where knowledge goes
 
 There is one durable record: the memory journal,
-`harness/memory/memory.jsonl`, written through `scripts/memory.py`.
+`harness/memory/memory.jsonl`, written through `scripts/memory.py`. It is
+kept out of the public repository since 2026-12-02 (author decision). The author holds it privately; references to entries by `#id` in these docs point to that private copy. It is git-ignored. Hand new entries to the author.
 
 | Kind of knowledge | Where it goes |
 |---|---|
@@ -26,7 +27,7 @@ content stays out of git (memory entry #27).
 ## Session start
 
 ```sh
-python3 scripts/memory.py digest
+python3 scripts/memory.py digest   # only if the author supplied the private journal
 sha256sum -c --quiet docs/baseline/results.sha256
 git status --short
 ```

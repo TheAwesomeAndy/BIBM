@@ -165,7 +165,7 @@ with `scripts/install_harness.py`. As of 2026-10-01 they are byte-identical to i
 `main` at commit `b549c07`, with these deliberate, project-local differences:
 
 - `harness/papercheck.toml` — project configuration (main file, single-blind venue);
-- `harness/memory/memory.jsonl` — this project's memory journal;
+- `harness/memory/memory.jsonl` — this project's memory journal (git-ignored and private since 2026-12-02);
 - `.claude/settings.json` — the `git push` deny rule is removed (see `docs/HARNESS_OVERRIDES.md`, item 9);
 - `scripts/verify_latex.py` — bug fix not yet upstream: the build ran inside the
   manuscript directory but passed the caller-relative path, so any manuscript in a

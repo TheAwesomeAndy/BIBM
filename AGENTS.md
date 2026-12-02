@@ -26,7 +26,7 @@ spike-bin encoding, evaluated as a measurement operator under perturbation.
 1. This file.
 2. `CLAUDE.md`: scope, protocol, data, and wording rules.
 3. `docs/BASELINE.md`: what is frozen and how to check it.
-4. `python3 scripts/memory.py digest`: recent decisions and lessons.
+4. `python3 scripts/memory.py digest`: recent decisions and lessons, if the author has supplied the private journal (it is not in the public repository).
 5. `docs/ARCHITECTURE.md`: what each directory does and who owns it.
 6. For scientific work: `docs/RESEARCH_MAP.md` and `docs/EXPERIMENT_REGISTRY.md`.
 7. Before running anything: `docs/REPRODUCIBILITY.md` and `docs/HARNESS_OVERRIDES.md`.
@@ -73,12 +73,12 @@ plainly.
 | `analysis/`, `tests/`, `docs/`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `pyproject.toml`, `Makefile`, `.github/` | project | change, under the rules above |
 | `outputs/aggregate/`, `manuscript/` | project, frozen | read |
 | `scripts/`, `papercheck/`, `tools/`, `makefiles/`, `playbooks/`, `.claude/`, `harness/policies/`, `harness/task_specs/` | imported harness | read; record deviations in `docs/HARNESS_OVERRIDES.md` |
-| `harness/memory/memory.jsonl` | project | append through `scripts/memory.py` only |
+| `harness/memory/memory.jsonl` | project, private | not in the public repository; if the author supplies it, append through `scripts/memory.py` only and never commit it |
 
 ## Commands that work today
 
 ```sh
-python3 scripts/memory.py digest     # load project memory
+python3 scripts/memory.py digest     # project memory, only if the author supplied the private journal
 make check                           # checksums + wording gate + test suite
 make test                            # full test suite (about 3 min on 4 cores)
 make test-fast                       # without the baseline comparison (about 1 min)

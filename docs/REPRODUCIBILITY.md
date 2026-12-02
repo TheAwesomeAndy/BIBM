@@ -61,7 +61,7 @@ Nothing restricted is in the repository, by rule (`CLAUDE.md`, Data isolation).
 | SHAPE feature pickle | `X_ds` (N, 256, 34), `y`, `subjects`; also `conv_feats` and a zeroed `lsm_bsc6_pca` | environment variable `ARSPI_SHAPE_FEATURES` |
 | DEAP `data_preprocessed_python` | `s01.dat` to `s32.dat` | environment variable `DEAP_DIR` |
 | Regenerated pooled-PCA embedding | subject-level `.npy`, written by `regen_reservoir_embedding.py` | environment variable `ARSPI_RESERVOIR_NPY` |
-| Raw SHAPE epochs (X01 extension only) | `.txt` epoch files | environment variable `SHAPE_RAW_DIR` (no fallback) |
+| Raw SHAPE epochs (X01 extension only) | `.txt` epoch files | environment variable `SHAPE_RAW_DIR` (no fallback). Also required: `X01_RAW_FILE_REGEX` (file-name pattern, group 1 subject ID, group 2 condition) and `X01_EXCLUDED_SUBJECTS` (comma-separated). Both values are restricted-data details held outside the repository |
 
 Output overrides, none of which needs restricted data: `FIG_OUT` (every
 `make_fig_*.py`, default is the frozen figure in `manuscript/figures/imported/`),

@@ -16,7 +16,8 @@
       "n_subjects_complete": 211,
       "n_observations": 633,
       "raw_files_sha256_of_sorted_sha256": "62502c242344ee3197bd09ce553120ddc52635911eca5cc4058337d348a0fa3e",
-      "pickle_sha256": "b5ce2d542f15139bc6da9fccdfe0afa62f69b16aed90ab0b2ffd611e8a21568f"
+      "pickle_sha256": "b5ce2d542f15139bc6da9fccdfe0afa62f69b16aed90ab0b2ffd611e8a21568f",
+      "n_excluded_subjects": 1
     },
     "parameters": {
       "rho": 0.9,
@@ -78,11 +79,9 @@
         "subject_bootstrap": 12345,
         "paired_diff_ci": 999
       },
-      "excluded_subjects": [
-        "127"
-      ],
       "step0_tolerance": 1e-05
-    }
+    },
+    "redaction": "2026-12-02: the excluded subject's ID was removed at the author's request (restricted-data detail). No other value was changed."
   },
   "step0": {
     "pickle_sha256": "b5ce2d542f15139bc6da9fccdfe0afa62f69b16aed90ab0b2ffd611e8a21568f",

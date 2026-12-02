@@ -31,9 +31,9 @@ Companion documents: `AGENTS.md` (vendor-neutral agent rules and reading order),
 
 This repo carries the research harness (`scripts/`, `papercheck/`, `harness/`, `.claude/`). Cloud sandboxes are ephemeral: anything not committed and pushed is lost when the session ends.
 
-* The memory journal `harness/memory/memory.jsonl` is the only harness state that accumulates across sessions. It is intentionally tracked in git. **Ask the author for authorization to commit and push it before the session ends**, or lessons and decisions recorded via `scripts/memory.py` are lost. Never commit or push without that authorization (`AGENTS.md`, hard rule 7).
+* The memory journal `harness/memory/memory.jsonl` is kept out of the public repository since 2026-12-02 (author decision). The author holds it privately; references to entries by `#id` in these docs point to that private copy. It is git-ignored: never commit it. A session that records entries with `scripts/memory.py` must hand them to the author before the session ends, or they are lost.
 * Per-run outputs under `harness/reports/` (papercheck history, generated reports) are git-ignored and do NOT persist. `scripts/self_improve.py` mines that history, so its trend/recurring analysis restarts from empty each cloud session — treat it as within-session only.
-* Run `python3 scripts/memory.py digest` at session start to reload prior knowledge; the papercheck main file is `manuscript/main_bibm2026.tex` (set in `harness/papercheck.toml`).
+* If the author has supplied the private journal, run `python3 scripts/memory.py digest` at session start to reload prior knowledge; the papercheck main file is `manuscript/main_bibm2026.tex` (set in `harness/papercheck.toml`).
 
 This repository is for a narrow technical conference paper on LIF reservoir encoding, BSC6 temporal spike-bin representations, subject-level validation, and perturbation characterization for affective EEG/ERP observations.
 

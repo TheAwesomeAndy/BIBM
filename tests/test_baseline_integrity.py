@@ -46,9 +46,9 @@ def test_no_restricted_file_types_tracked(root):
         pytest.skip("not a git checkout")
     banned = (".pkl", ".pickle", ".mat", ".npy", ".npz", ".dat", ".edf", ".bdf", ".fif", ".set")
     assert [f for f in out.stdout.splitlines() if f.lower().endswith(banned)] == []
-    # Raw SHAPE epochs are plain .txt files named SHAPE_Community_<id>_IAPS<cond>_BC.txt
-    # (experiments/X01-2026-11/run_x01.py), so the extension list alone does not cover them.
-    assert [f for f in out.stdout.splitlines() if "shape_community_" in f.rsplit("/", 1)[-1].lower()] == []
+    # Raw SHAPE epochs are plain .txt files, so the extension list alone does not cover them.
+    # The only tracked .txt file is the harness phrase list.
+    assert [f for f in out.stdout.splitlines() if f.lower().endswith(".txt")] == ["harness/forbidden_phrases.txt"]
 
 
 @pytest.mark.parametrize(
