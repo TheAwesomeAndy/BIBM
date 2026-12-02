@@ -79,13 +79,12 @@ def test_e3_training_effect_sentence(e3, manuscript_tex):
         assert min(row["EEGNet"]["BA"], row["EEGNet+aug"]["BA"]) > row["ERP-window"]["BA"]
 
 
-def test_legacy_eegnet_outputs_match_cover_note(aggregate, root):
-    """The June runs (eegnet.json, eegnet_aug.json) are the 'submitted' column of the cover note."""
+def test_legacy_eegnet_outputs_pinned(aggregate):
+    """The June runs (eegnet.json, eegnet_aug.json): the values quoted as 'submitted' in the
+    camera-ready response to the reviews (removed from the public repository 2026-12-02)."""
     old, old_aug = aggregate("eegnet.json"), aggregate("eegnet_aug.json")
-    note = (root / "manuscript" / "cover_note.md").read_text(encoding="utf-8")
-    assert _f(old["clean"]["BA"][0]) == "0.711" and "0.711 / 0.616 / 0.485 / 0.463" in note
+    assert _f(old["clean"]["BA"][0]) == "0.711"
     assert (_f(old["drop"]["BA"][0]), _f(old_aug["drop"]["BA"][0])) == ("0.554", "0.674")
-    assert "0.554 / 0.674 | 0.660 / 0.703" in note
 
 
 # ------------------------------------------------------------------------ DEAP

@@ -60,7 +60,7 @@ Avoid:
 All numerical anchors in the manuscript were verified against source tables/outputs in
 `TheAwesomeAndy/operational-distinctness-paper`:
 
-- Dataset (211 subjects after excluding subject 127, 633 observations, 3 conditions, 34 channels,
+- Dataset (211 subjects after excluding one subject, 633 observations, 3 conditions, 34 channels,
   256 Hz, 256 post-stimulus samples): `outputs/tcds_ready9/dataset_provenance_metadata.json`,
   `tables/tcds_ready9/table_dataset_provenance.tex`.
 - Clean performance (A0 0.485/0.483, A1 0.463/0.460, A2 0.432/0.429, A6 0.478/0.475;

@@ -24,7 +24,7 @@ origin` before relying on it: at the time of writing it had not been pushed.
 | Class | Files | Rule |
 |---|---|---|
 | Accepted results | `outputs/aggregate/*` | Never edited, never regenerated in place |
-| Accepted manuscript | `manuscript/main_bibm2026.tex`, the two PDFs, `manuscript/cover_note.md` | Not revised. The verification tools check it; they are not a reason to rewrite it |
+| Accepted manuscript | `manuscript/main_bibm2026.tex` and the two PDFs | Not revised. The verification tools check it; they are not a reason to rewrite it |
 | Accepted figures | the four files named in `CLAUDE.md`, Figure policy | Not regenerated |
 | Accepted implementation | `analysis/*.py` at the baseline commit | Changed only by an approved, behavior-preserving refactor with equivalence tests. One such refactor has landed (see below) |
 
@@ -71,6 +71,13 @@ Verify from the repository root:
 sha256sum -c --quiet docs/baseline/results.sha256
 sha256sum -c --quiet docs/baseline/implementation.sha256
 ```
+
+### Recorded baseline change of 2026-12-02 (author decision)
+
+`manuscript/cover_note.md`, the camera-ready response to the reviews, was removed
+from the public repository because it paraphrased the peer reviews. Its line was
+removed from `docs/baseline/results.sha256`. Every other entry is unchanged. The
+file remains in git history at `1667277`.
 
 ## Numerical anchors
 

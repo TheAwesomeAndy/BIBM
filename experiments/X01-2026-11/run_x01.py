@@ -7,9 +7,11 @@ accepted BIBM 2026 paper and writes nothing under outputs/aggregate/.
 
 Design (fixed in advance by the author; nothing here is tuned to a result)
 
-  Data     Raw SHAPE epochs SHAPE_Community_<id>_IAPS{Neg,Neu,Pos}_BC.txt, 1229 samples x 34
-           channels at 1024 Hz, baseline-corrected over the first 205 samples. Subject 127 is
-           excluded; subjects need all three condition files. Labels Neg=0, Neu=1, Pos=2.
+  Data     Raw SHAPE epochs, one .txt file per subject and condition, 1229 samples x 34
+           channels at 1024 Hz, baseline-corrected over the first 205 samples. One subject is
+           excluded; subjects need all three condition files. The file-name pattern and the
+           excluded subject ID are restricted-data details and are not in this repository: they
+           are read from X01_RAW_FILE_REGEX and X01_EXCLUDED_SUBJECTS (see main()). Labels Neg=0, Neu=1, Pos=2.
            Analysed signal = raw[0:1024:4] (256 samples, onset at sample 51).
 
   Step 0   Reproduction check. Scaling A must equal the X_ds of the pickle the paper used, in
@@ -73,11 +75,9 @@ OUT_DIR = ROOT / "outputs" / "extensions" / EXPERIMENT_ID
 
 # --- data ---
 RAW_SAMPLES, N_CH = 1229, 34
-EXCLUDED_SUBJECTS = ("127",)
 CONDITIONS = (("Neg", 0), ("Neu", 1), ("Pos", 2))
 DS_STOP, DS_STEP = 1024, 4              # analysed signal = raw[0:1024:4]
 ONSET = 51                              # stimulus onset, in analysed samples
-FILE_RE = re.compile(r"^SHAPE_Community_(.+)_IAPS(Neg|Neu|Pos)_BC\.txt$")
 STEP0_TOL = 1e-5                        # max |difference| accepted as "equals X_ds"
 
 # --- design ---
@@ -114,8 +114,29 @@ def _read_epoch(path: Path) -> np.ndarray:
     arr = np.loadtxt(path, delimiter="," if "," in first else None, dtype=np.float64)
     if arr.shape != (RAW_SAMPLES, N_CH):
         raise SystemExit(f"unexpected raw epoch shape {arr.shape} (expected {(RAW_SAMPLES, N_CH)}) "
-                         f"in a {FILE_RE.pattern} file; not guessing an orientation")
+                         f"in {path.name}; not guessing an orientation")
     return arr
+
+
+def _excluded_subjects() -> tuple[str, ...]:
+    """Subject IDs to exclude, from X01_EXCLUDED_SUBJECTS (comma-separated). Required."""
+    v = os.environ.get("X01_EXCLUDED_SUBJECTS")
+    if v is None:
+        raise SystemExit("set X01_EXCLUDED_SUBJECTS (comma-separated subject IDs to exclude; "
+                         "held outside the repository, empty string for none)")
+    return tuple(s.strip() for s in v.split(",") if s.strip())
+
+
+def _file_re() -> re.Pattern:
+    """Raw-file name pattern from X01_RAW_FILE_REGEX. Group 1 = subject ID, group 2 = Neg|Neu|Pos."""
+    v = os.environ.get("X01_RAW_FILE_REGEX")
+    if not v:
+        raise SystemExit("set X01_RAW_FILE_REGEX (file-name regex; group 1 subject ID, group 2 "
+                         "condition Neg|Neu|Pos; held outside the repository)")
+    rx = re.compile(v)
+    if rx.groups < 2:
+        raise SystemExit("X01_RAW_FILE_REGEX needs two groups: subject ID, then condition")
+    return rx
 
 
 def load_raw(raw_dir: str | os.PathLike):
@@ -124,12 +145,14 @@ def load_raw(raw_dir: str | os.PathLike):
     Subjects are taken in ascending ID order (numeric where the ID is a number) and, within a
     subject, in the order Neg, Neu, Pos.
     """
+    file_re = _file_re()
     files: dict[str, dict[str, Path]] = {}
-    for p in Path(raw_dir).rglob("SHAPE_Community_*_BC.txt"):
-        m = FILE_RE.match(p.name)
+    for p in Path(raw_dir).rglob("*.txt"):
+        m = file_re.match(p.name)
         if m:
             files.setdefault(m.group(1), {})[m.group(2)] = p
-    for sid in EXCLUDED_SUBJECTS:
+    excluded = _excluded_subjects()
+    for sid in excluded:
         files.pop(sid, None)
     complete = sorted((s for s, f in files.items() if len(f) == len(CONDITIONS)), key=_subject_key)
     if not complete:
@@ -142,7 +165,8 @@ def load_raw(raw_dir: str | os.PathLike):
             raw.append(_read_epoch(path)); y.append(label); g.append(sid)
     checksum = hashlib.sha256("".join(sorted(digests)).encode()).hexdigest()
     info = {"n_subjects_found": len(files), "n_subjects_complete": len(complete),
-            "n_observations": len(y), "raw_files_sha256_of_sorted_sha256": checksum}
+            "n_observations": len(y), "n_excluded_subjects": len(excluded),
+            "raw_files_sha256_of_sorted_sha256": checksum}
     return np.stack(raw), np.asarray(y), np.asarray(g), info
 
 
@@ -348,7 +372,7 @@ def provenance(raw_info: dict, pickle_sha: str, seeds, n_boot) -> dict:
                            "prestim_window": list(PRESTIM), "erp_windows_ms": core.ERP_WINDOWS_MS,
                            "pca_components": core.PCA_K, "seeds": list(seeds), "n_folds": core.N_FOLDS,
                            "n_boot": n_boot, "bootstrap_seeds": {"subject_bootstrap": 12345, "paired_diff_ci": 999},
-                           "excluded_subjects": list(EXCLUDED_SUBJECTS), "step0_tolerance": STEP0_TOL}}
+                           "step0_tolerance": STEP0_TOL}}
 
 
 def main() -> int:

@@ -16,6 +16,20 @@ import pytest
 import core
 
 
+# Synthetic stand-ins for the restricted file-name pattern and exclusion list, which the
+# experiment reads from the environment (they are not in the repository).
+FAKE_FILE_REGEX = r"^subj_(.+)_(Neg|Neu|Pos)\.txt$"
+FAKE_EXCLUDED = "077"
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _x01_env():
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("X01_RAW_FILE_REGEX", FAKE_FILE_REGEX)
+        mp.setenv("X01_EXCLUDED_SUBJECTS", FAKE_EXCLUDED)
+        yield
+
+
 @pytest.fixture(scope="module")
 def x01(root):
     spec = importlib.util.spec_from_file_location("run_x01", root / "experiments" / "X01-2026-11" / "run_x01.py")
@@ -37,16 +51,16 @@ def _write_fake_shape(directory, subject_ids, seed=0, comma=False):
         for ci, cond in enumerate(("Neg", "Neu", "Pos")):
             ep = rng.standard_normal((1229, 34)) + (0.8 * ci) * np.sin(2 * np.pi * t / 400.0)[:, None] * (t > 205)[:, None]
             ep -= ep[:205].mean(axis=0, keepdims=True)                       # baseline correction
-            np.savetxt(directory / f"SHAPE_Community_{sid}_IAPS{cond}_BC.txt", ep, fmt="%.8f",
+            np.savetxt(directory / f"subj_{sid}_{cond}.txt", ep, fmt="%.8f",
                        delimiter="," if comma else " ")
 
 
 @pytest.fixture(scope="module")
 def fake(tmp_path_factory, x01):
     d = tmp_path_factory.mktemp("fake_shape")
-    ids = [f"{i:03d}" for i in (3, 11, 20, 45, 101, 127, 130, 131, 140, 150, 151)]   # 127 must be dropped
+    ids = [f"{i:03d}" for i in (3, 11, 20, 45, 77, 101, 130, 131, 140, 150, 151)]   # 077 must be dropped
     _write_fake_shape(d, ids)
-    (d / "SHAPE_Community_999_IAPSNeg_BC.txt").write_text((d / "SHAPE_Community_003_IAPSNeg_BC.txt").read_text())
+    (d / "subj_999_Neg.txt").write_text((d / "subj_003_Neg.txt").read_text())
     raw, y, g, info = x01.load_raw(d)                                        # 999 is incomplete
     X = x01.analysed_signal(raw)
     pkl = d / "features.pkl"
@@ -59,7 +73,8 @@ def fake(tmp_path_factory, x01):
 def test_loader_selection_order_and_labels(fake):
     _, raw, X, y, g, info, _ = fake
     assert info["n_subjects_complete"] == 10 and info["n_observations"] == 30
-    assert "127" not in set(g) and "999" not in set(g)
+    assert "077" not in set(g) and "999" not in set(g)
+    assert info["n_excluded_subjects"] == 1
     assert list(dict.fromkeys(g)) == ["003", "011", "020", "045", "101", "130", "131", "140", "150", "151"]
     assert y.tolist() == [0, 1, 2] * 10
     assert raw.shape == (30, 1229, 34) and X.shape == (30, 256, 34)
@@ -69,7 +84,7 @@ def test_loader_selection_order_and_labels(fake):
 
 def test_loader_rejects_wrong_shape(tmp_path, x01):
     for cond in ("Neg", "Neu", "Pos"):
-        np.savetxt(tmp_path / f"SHAPE_Community_5_IAPS{cond}_BC.txt", np.zeros((34, 1229)))
+        np.savetxt(tmp_path / f"subj_5_{cond}.txt", np.zeros((34, 1229)))
     with pytest.raises(SystemExit):
         x01.load_raw(tmp_path)
 
@@ -176,7 +191,8 @@ def test_end_to_end_on_synthetic_files(fake, x01, tmp_path, monkeypatch):
     # privacy: no subject identifier and no per-observation row in the output
     for sid in ("003", "011", "045", "101", "130", "151"):
         assert f'"{sid}"' not in text
-    assert "subjects" not in text.replace("n_subjects", "").replace("excluded_subjects", "")
+    assert "subjects" not in text.replace("n_subjects", "").replace("n_excluded_subjects", "")
+    assert f'"{FAKE_EXCLUDED}"' not in text
 
 
 def test_step0_failure_stops_before_step1(fake, x01, tmp_path, monkeypatch):
