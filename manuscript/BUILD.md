@@ -1,33 +1,21 @@
-# Building the BIBM 2026 submission PDF
+# Building the paper
 
-The submission is the **paper followed by a one-page first-author CV**, as a
-single PDF (`main_bibm2026_with_cv.pdf`). The paper and CV are different
-LaTeX document classes, so they are compiled separately and merged.
-
-## Build order (run from `manuscript/` with a TeX Live install)
+The committed `main_bibm2026.pdf` is the frozen accepted version
+(`docs/baseline/results.sha256`). Build into a scratch directory so it is never
+overwritten:
 
 ```sh
-pdflatex main_bibm2026.tex          # run twice so cross-references resolve
-pdflatex main_bibm2026.tex
-pdflatex cv_appendix_template.tex   # the one-page first-author CV
-pdflatex main_bibm2026_with_cv.tex  # merges both -> main_bibm2026_with_cv.pdf
+cd manuscript
+latexmk -pdf -interaction=nonstopmode -outdir="$(mktemp -d)" main_bibm2026.tex
 ```
 
-The bibliography uses an inline `thebibliography` (no BibTeX/`.bib`), so two
-`pdflatex` passes on the paper are enough.
+The bibliography uses an inline `thebibliography` (no BibTeX or `.bib` file).
 
-## What to submit
+Acceptance checks are in `CLAUDE.md`, Build validation: the body, through Data
+Availability, ends on page 6 (the Doctoral Forum limit is six pages excluding
+references), with zero undefined references or citations and zero overfull
+boxes.
 
-Upload **`main_bibm2026_with_cv.pdf`** to the CyberChair portal.
-
-## Page limit
-
-BIBM 2026 Doctoral Forum: **6 pages excluding references and appendices**,
-plus the appended one-page CV. Confirm the body (through the Conclusion,
-before `\begin{thebibliography}`) is within 6 pages after compiling.
-
-## Note on committed PDFs
-
-The `*.pdf` files checked into this directory are rendered artifacts and can
-fall out of date whenever a `.tex` source changes. **Always rebuild from
-source before submitting** so the PDF reflects the current text.
+The Doctoral Forum submission also required a one-page first-author CV and a
+cover letter. Those were removed from the public repository on 2026-12-02 (author
+decision) and remain in git history.
