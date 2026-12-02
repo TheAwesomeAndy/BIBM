@@ -9,9 +9,11 @@ Evidence classes used below (defined in `AGENTS.md`):
 **[H]** historical finding recorded by an earlier audit and not re-run,
 **[O]** open question.
 
-Nothing in this file was re-run on the real data. Every numerical statement
-about the paper is [H] and is quoted from `CLAUDE.md`, `docs/CODE_AUDIT.md`, or
-the memory journal. The code locations are [V] by reading. The Tests column
+Nothing in this file was re-run on the real data by the session that wrote it.
+Every numerical statement about the paper is [H] and is quoted from `CLAUDE.md`,
+`docs/CODE_AUDIT.md`, or the memory journal. Later real-data runs (the 0.4626
+anchor on the refactored code and the extension X01-2026-11, both 2026-11-22)
+are recorded in memory entries #53 to #55 and `docs/EXPERIMENT_REGISTRY.md`. The code locations are [V] by reading. The Tests column
 names tests that pass on synthetic signals; they pin behavior and say nothing
 about EEG.
 
@@ -59,7 +61,9 @@ These are extension work. They are not defects to patch in the baseline.
 
 - [O] Corrected-window rerun: the BSC6 window and ERP windows were specified in
   samples from epoch start, so the reservoir window is mostly pre-stimulus
-  (A18, memory #33).
+  (A18, memory #33). The extension X01-2026-11 bears on this question (new
+  result, not part of the paper): the reservoir is at chance when the input
+  scaling uses no post-stimulus samples (`docs/EXPERIMENT_REGISTRY.md`).
 - [O] Pre-threshold membrane histogram to decide the branching reading of rho*
   (memory #38).
 - [O] All results rest on one reservoir weight draw (seed 42). No

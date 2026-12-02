@@ -82,3 +82,21 @@ def test_signal_conditions_registry(synth):
     assert list(PT.SIGNAL_CONDITIONS) == ["amp_5dB", "jitter_50ms"]
     assert np.array_equal(PT.SIGNAL_CONDITIONS["amp_5dB"](X, 43, 2), PT.amplitude_noise(X, 5.0, 43, 2))
     assert np.array_equal(PT.SIGNAL_CONDITIONS["jitter_50ms"](X, 43, 2), PT.temporal_jitter(X, 50.0, 43, 2))
+
+
+def test_noise_and_jitter_draws_pinned(synth):
+    """RNG keying of the shared draws: offset 10000 for noise, 20000 for jitter (docs/EXPERIMENT_REGISTRY.md)."""
+    X = synth[0][:5]
+    seed, fold = 43, 2
+    rng = np.random.default_rng(10_000 + 1000 * seed + fold)
+    sd = np.sqrt((X ** 2).mean(axis=1, keepdims=True) / 10.0 ** (5.0 / 10.0))
+    assert np.array_equal(PT.amplitude_noise(X, 5.0, seed, fold), X + sd * rng.standard_normal(X.shape))
+    shifts = np.random.default_rng(20_000 + 1000 * seed + fold).integers(-13, 14, X.shape[0])
+    out = PT.temporal_jitter(X, 50.0, seed, fold)
+    for i, s in enumerate(shifts):
+        if s > 0:
+            assert np.array_equal(out[i, s:], X[i, :X.shape[1] - s])
+        elif s < 0:
+            assert np.array_equal(out[i, :s], X[i, -s:])
+        else:
+            assert np.array_equal(out[i], X[i])

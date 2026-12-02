@@ -82,6 +82,11 @@ consolidated row is `tests/test_refactor_equivalence.py` (`docs/BASELINE.md`).
   list; the order of that list is load-bearing.
 - `export_paper_values.py` overwrites `outputs/aggregate/paper_values.csv` and
   `harness/table_manifest.yaml`.
+- `make_fig_subject_level.py` has no `main()` and no `__main__` guard: importing
+  it writes `manuscript/figures/imported/fig_impute_subj.pdf` unless `FIG_OUT`
+  is set. No other script in `analysis/` or `experiments/` wrote a file when
+  imported (checked 2026-12-02, except `experiment_eegnet_signal.py`, which
+  needs torch).
 
 ## Verification layer
 

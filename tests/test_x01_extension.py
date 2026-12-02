@@ -24,6 +24,12 @@ def x01(root):
     return mod
 
 
+def test_default_output_is_the_extension_directory(x01, root):
+    """Extension convention (docs/EXPERIMENT_REGISTRY.md, rule 3): never under outputs/aggregate/."""
+    assert x01.OUT_DIR == root / "outputs" / "extensions" / "X01-2026-11"
+    assert "aggregate" not in x01.OUT_DIR.parts
+
+
 def _write_fake_shape(directory, subject_ids, seed=0, comma=False):
     rng = np.random.default_rng(seed)
     t = np.arange(1229)

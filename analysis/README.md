@@ -7,18 +7,24 @@ This folder holds the code that produces every number, table, and figure in
 
 All scripts read restricted data **locally** and write only aggregate,
 de-identified JSON to `outputs/aggregate/` (or a figure PDF). Nothing
-subject-level is ever written to the repository.
+subject-level is ever written to the repository. One script writes a
+subject-level file outside it: `regen_reservoir_embedding.py` saves the pooled
+embedding as `.npy` at `ARSPI_RESERVOIR_NPY` (default under the system temp
+directory, see `docs/REPRODUCIBILITY.md`, Data).
 
 ## Data
 
 | Input | Where it comes from | Environment variable |
 |---|---|---|
-| SHAPE feature pickle (`shape_features_211.pkl`: `X_ds`, `y`, `subjects`) | restricted; held outside this repository | `ARSPI_SHAPE_FEATURES` (default: sibling `operational-distinctness-paper/data/`) |
+| SHAPE feature pickle (`shape_features_211.pkl`: `X_ds`, `y`, `subjects`) | restricted; held outside this repository | `ARSPI_SHAPE_FEATURES` (fallbacks differ by script: a sibling `operational-distinctness-paper/data/` directory or a fixed absolute path. Always set the variable, `docs/REPRODUCIBILITY.md`) |
 | DEAP `data_preprocessed_python` (`s01.dat`…`s32.dat`) | DEAP authors, under the DEAP end-user licence | `DEAP_DIR` (default `/home/user/data_local/deap`) |
 
-The pickle's `conv_feats` field is **not used**: it cannot be reproduced from
-`X_ds` with the documented band-power estimator (see `docs/CODE_AUDIT.md`), so
-band power is always recomputed from the analysed signal.
+The pickle's `conv_feats` field is **not used** by E1 to E5: it cannot be
+reproduced from `X_ds` with the documented band-power estimator (see
+`docs/CODE_AUDIT.md`), so band power is recomputed from the analysed signal.
+The exception is the pooled-PCA sensitivity script
+`reanalysis_subject_bootstrap.py` (`build_blocks`), whose band-power block
+still reads `conv_feats`. The paper quotes only its reservoir value.
 
 ## Common protocol
 
@@ -61,6 +67,12 @@ python analysis/make_fig_subject_level.py            # after E2 and E5
 python analysis/make_fig_deap_aug.py                 # after E3 and the DEAP run
 python analysis/export_paper_values.py               # paper-values CSV for the table gate
 ```
+
+The pooled-PCA sensitivity check (S1) runs separately:
+`regen_reservoir_embedding.py` (writes the subject-level `.npy` outside the
+repository), then `reanalysis_subject_bootstrap.py`. Two figure helpers need no
+restricted data: `splice_fig_reservoir_dyn_panel_d.py` and
+`upsample_fig_erp_raster.py` (`docs/EXPERIMENT_REGISTRY.md`, Figures).
 
 Then build the paper (`manuscript/BUILD.md`) and run the value gate
 (`python scripts/check_table_manifest.py harness/table_manifest.yaml`).

@@ -77,8 +77,8 @@ plainly.
 ```sh
 python3 scripts/memory.py digest     # load project memory
 make check                           # checksums + wording gate + test suite
-make test                            # full test suite (about 2.5 min)
-make test-fast                       # without the baseline comparison (about 20 s)
+make test                            # full test suite (about 3 min on 4 cores)
+make test-fast                       # without the baseline comparison (about 1 min)
 make harness-paper                   # papercheck on the accepted manuscript (passes, 4 warnings)
 ```
 
@@ -111,8 +111,14 @@ Read `docs/REPRODUCIBILITY.md`, procedure E, first.
 - `tests/test_baseline_integrity.py::test_accepted_implementation_unchanged`
   fails on any edit to `analysis/*.py`. That is its job. See `docs/BASELINE.md`
   before regenerating the manifest.
-- The repository's `.claude/settings.json` denies `git push` and `rm -rf`.
-  Do not route around a denied command; report it.
+- The repository's `.claude/settings.json` denies `rm -rf` only. The harness's
+  `git push` deny rule was removed on 2026-11-21 (`docs/HARNESS_OVERRIDES.md`,
+  item 9). Pushing still needs the author's authorization (hard rule 7). Do not
+  route around a denied command. Report it.
+- Do not import or run `analysis/make_fig_subject_level.py` to inspect it. It
+  has no `__main__` guard, so importing it rewrites the frozen
+  `manuscript/figures/imported/fig_impute_subj.pdf` (default `FIG_OUT`). If that
+  happens, restore the file with `git checkout --` and re-run the checksum check.
 - Session storage in cloud environments is temporary. Uncommitted work,
   including new journal entries, is lost when the session ends. Ask for
   authorization to commit before the session closes.

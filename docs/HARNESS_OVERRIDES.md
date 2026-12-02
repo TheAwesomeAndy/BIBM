@@ -97,7 +97,11 @@ Decision recorded in the memory journal (tags `harness`, `overrides`).
 ### 5. Harness self-tests are not installed here
 
 - `make ... harness-tests` and `/verify` call `python -m unittest discover -s
-  tests`. There is no `tests/` directory. Zero tests run.
+  tests`. The harness's own tests are not installed. Since the project test
+  suite was added to `tests/` (2026-11-21), unittest discovery finds the
+  project's pytest modules and fails with import errors (8 at 76916b1, checked
+  2026-12-02), because `analysis/` is put on the path only by pytest's
+  configuration in `pyproject.toml`. That failure says nothing about the code.
 - `python3 scripts/run_fixture_tests.py` expects a `fixtures/` directory that
   is not installed. It reports failures, and its passing cases are not
   evidence of anything in this repository.

@@ -28,6 +28,19 @@ Machine-readable form: `CITATION.cff`.
 
 This paper isolates the reservoir temporal-encoding component. It focuses on affective ERP observations, fixed LIF reservoir encoding, six-bin spike-count encoding, PCA-compressed reservoir embeddings, subject-level validation, and perturbation characterization.
 
+## Related repositories
+
+None of these is needed to run anything here: every import in `analysis/`,
+`experiments/` and `tests/` resolves inside this repository. Roles as stated by
+the author:
+
+| Repository | Role |
+|---|---|
+| `TheAwesomeAndy/dissoAdventureExperiments` | ARSPI-Net dissertation codebase. The reservoir code here replicates its `ch5_4class` feature extraction (`docs/CODE_AUDIT.md`, A1) |
+| `TheAwesomeAndy/dissoAdventuresv2` | later dissertation validation work |
+| `TheAwesomeAndy/theBIBMsequel` | journal extension of this paper |
+| `TheAwesomeAndy/myResearchAssitantHarness` | source of the research harness (below) |
+
 ## Reserved for later journal work
 
 The repository should not contain the full integrated ARSPI-Net manuscript, graph-topological tPLV analysis, structure-function coupling, closed-loop EFE results, or broad diagnostic claims.
@@ -40,6 +53,7 @@ The repository should not contain the full integrated ARSPI-Net manuscript, grap
 | `manuscript/figures/imported/` | figure PDFs used by the paper (produced by the `analysis/` scripts) | paper |
 | `analysis/` | every script that produces a number, table, or figure in the paper; see `analysis/README.md` for the full paper-element → script → output map | paper |
 | `outputs/aggregate/` | aggregate, de-identified results (JSON/CSV) written by `analysis/` | paper |
+| `experiments/<ID>/`, `outputs/extensions/<ID>/` | post-acceptance extension experiments and their aggregate outputs (currently `X01-2026-11`), **not part of the accepted paper**, see `docs/EXPERIMENT_REGISTRY.md` | extension |
 | `docs/CODE_AUDIT.md` | camera-ready code audit: findings, fixes, and reproduction checks | paper |
 | `docs/` (other files), `AGENTS.md`, `CITATION.cff` | baseline definition and checksums, architecture, research map, experiment registry, reproducibility, agent handoff, harness overrides | paper |
 | `tests/`, `pyproject.toml`, `Makefile`, `.github/` | project test suite (synthetic signals), pinned dependencies, `make check`, CI | paper |
@@ -60,6 +74,10 @@ with `scripts/install_harness.py`. As of 2026-10-01 they are byte-identical to i
   subdirectory (e.g. `manuscript/main.tex`) failed to build (the harness's own
   `good_latex_build` fixture fails without the fix; 70/70 fixtures pass with it).
 
+`harness/table_manifest.yaml` is not an upstream file: it is generated here by
+`analysis/export_paper_values.py`. Re-checked 2026-12-02 against upstream
+`b549c07` (still its `main`): no other difference.
+
 To re-sync, run the installer from a fresh clone of the harness repository and
 re-apply the differences above.
 
@@ -77,9 +95,12 @@ build artifacts and can lag the source; always rebuild before submitting.
 ## Reproducing the results
 
 All analysis code, its inputs, run order, and the map from each paper element to
-its script and output are in `analysis/README.md`. The table-value gate
-(`python scripts/check_table_manifest.py harness/table_manifest.yaml`) checks
-that the numbers printed in the paper match the aggregate outputs.
+its script and output are in `analysis/README.md`. `make test` checks every
+cell of Tables I to III and the numbers quoted in the text against the
+aggregate outputs. The harness table-value gate
+(`python3 scripts/check_table_manifest.py harness/table_manifest.yaml`) fails
+on Table II by design because its generated rows follow an earlier layout
+(`docs/HARNESS_OVERRIDES.md`, item 2).
 
 ## Data access and privacy
 
