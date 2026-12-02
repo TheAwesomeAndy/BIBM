@@ -99,8 +99,7 @@ Decision recorded in the memory journal (tags `harness`, `overrides`).
 - `make ... harness-tests` and `/verify` call `python -m unittest discover -s
   tests`. The harness's own tests are not installed. Since the project test
   suite was added to `tests/` (2026-11-21), unittest discovery finds the
-  project's pytest modules and fails with import errors (8 at 76916b1, checked
-  2026-12-02), because `analysis/` is put on the path only by pytest's
+  project's pytest modules and fails with import errors (8 at 76916b1 and 9 at e6b2fc0), because `analysis/` is put on the path only by pytest's
   configuration in `pyproject.toml`. That failure says nothing about the code.
 - `python3 scripts/run_fixture_tests.py` expects a `fixtures/` directory that
   is not installed. It reports failures, and its passing cases are not
@@ -157,3 +156,25 @@ comments. This overrides any default of the agent tooling in use.
 
 Follow `README.md`. After a re-sync, confirm this file still describes the
 conflicts accurately, and re-apply the project-local differences listed there.
+
+## Harness provenance and sync status (moved from README.md)
+
+The harness directories are installed from the audit repository
+[`TheAwesomeAndy/myResearchAssitantHarness`](https://github.com/TheAwesomeAndy/myResearchAssitantHarness)
+with `scripts/install_harness.py`. As of 2026-10-01 they are byte-identical to its
+`main` at commit `b549c07`, with these deliberate, project-local differences:
+
+- `harness/papercheck.toml` — project configuration (main file, single-blind venue);
+- `harness/memory/memory.jsonl` — this project's memory journal;
+- `.claude/settings.json` — the `git push` deny rule is removed (see `docs/HARNESS_OVERRIDES.md`, item 9);
+- `scripts/verify_latex.py` — bug fix not yet upstream: the build ran inside the
+  manuscript directory but passed the caller-relative path, so any manuscript in a
+  subdirectory (e.g. `manuscript/main.tex`) failed to build (the harness's own
+  `good_latex_build` fixture fails without the fix; 70/70 fixtures pass with it).
+
+`harness/table_manifest.yaml` is not an upstream file: it is generated here by
+`analysis/export_paper_values.py`. Re-checked 2026-12-02 against upstream
+`b549c07` (still its `main`): no other difference.
+
+To re-sync, run the installer from a fresh clone of the harness repository and
+re-apply the differences above.
