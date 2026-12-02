@@ -73,7 +73,13 @@ Machine-readable form: `CITATION.cff`.
 
 ## Licence
 
-The code in this repository is released under the MIT licence (`LICENSE`). The manuscript, its PDFs and its figures are not covered: they are IEEE-copyrighted material posted under IEEE's author posting terms. The SHAPE and DEAP data are not included and remain under their own access terms.
+The code in this repository is released under the MIT licence (`LICENSE`). The manuscript, its PDFs and its figures are not covered. The SHAPE and DEAP data are not included and remain under their own access terms.
+
+**IEEE copyright notice** for the manuscript (`manuscript/main_bibm2026.tex`, `manuscript/main_bibm2026.pdf`, `manuscript/main_bibm2026_with_cv.pdf`) and its figures (`manuscript/figures/imported/`, `docs/img/`):
+
+> © 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.
+
+This is the author's accepted manuscript. The final published version will be available from IEEE Xplore (DOI to be added on publication).
 
 ## Research context
 
