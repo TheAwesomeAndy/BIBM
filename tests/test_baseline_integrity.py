@@ -44,8 +44,11 @@ def test_no_restricted_file_types_tracked(root):
     out = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True)
     if out.returncode != 0:
         pytest.skip("not a git checkout")
-    banned = (".pkl", ".pickle", ".mat", ".npy", ".npz", ".dat", ".edf", ".bdf", ".fif")
+    banned = (".pkl", ".pickle", ".mat", ".npy", ".npz", ".dat", ".edf", ".bdf", ".fif", ".set")
     assert [f for f in out.stdout.splitlines() if f.lower().endswith(banned)] == []
+    # Raw SHAPE epochs are plain .txt files named SHAPE_Community_<id>_IAPS<cond>_BC.txt
+    # (experiments/X01-2026-11/run_x01.py), so the extension list alone does not cover them.
+    assert [f for f in out.stdout.splitlines() if "shape_community_" in f.rsplit("/", 1)[-1].lower()] == []
 
 
 @pytest.mark.parametrize(

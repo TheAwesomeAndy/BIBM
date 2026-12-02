@@ -96,3 +96,14 @@ def test_no_drop_returns_input(blocks):
     d, keep, _ = RB.drop_channels(shape, 0.0, np.random.default_rng(0))
     assert d.size == 0 and keep.all()
     assert RB.fill_test(Xte, Xtr, shape, d, keep, "zero") is Xte
+
+
+def test_knn_fill_uses_ten_neighbours_fitted_on_training_rows(blocks):
+    """kNN fill (k = 10, Sec. III-E) imputes from the training rows only."""
+    from sklearn.impute import KNNImputer
+    Xtr, Xte, shape, drop, keep = blocks
+    expected = Xte.copy(); expected[:, ~keep] = np.nan
+    expected = KNNImputer(n_neighbors=10).fit(Xtr).transform(expected)
+    assert np.array_equal(RB.fill_test(Xte, Xtr, shape, drop, keep, "knn"), expected)
+    other = Xte.copy(); other[:, ~keep] = np.nan
+    assert not np.array_equal(KNNImputer(n_neighbors=9).fit(Xtr).transform(other), expected)
