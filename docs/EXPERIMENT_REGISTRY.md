@@ -36,7 +36,7 @@ offset 10000 for noise, offset 20000 for jitter (`analysis/perturbations.py`).
 | E5 | Controls: permutation null, PCA component count, BSC1, centeredness, clean metrics | `python analysis/experiment_controls.py` | 20 within-subject permutations, RNG seed 2026; K in 16, 32, 64, 128 | `e5_controls.json` | Table I; Sec. V-A; Fig. 3 legend | accepted |
 | DEAP | External check of the fill-rule effect | `python analysis/deap_replication.py` | within-subject `StratifiedKFold(5)`, seeds 42 to 46; bands 4-8, 8-12, 12-30, 30-45 Hz, log mean PSD; removal 10, 30, 50% | `deap_replication_v2.json` | Fig. 4(a); Sec. V-D | accepted |
 | S1 | Pooled (transductive) PCA sensitivity | `python analysis/regen_reservoir_embedding.py`, then `python analysis/reanalysis_subject_bootstrap.py` | pooled PCA-64; uses the pickle's `conv_feats` for band power | `subject_bootstrap_reanalysis.json` | Sec. V-A sensitivity statement | sensitivity |
-| EXP | Paper-value export for the table gate | `python analysis/export_paper_values.py` | reads E2, E3, E4, E5 JSON | `paper_values.csv`, `harness/table_manifest.yaml` | Tables I to III | accepted (tooling) |
+| EXP | Paper-value export | `python analysis/export_paper_values.py` | reads E2, E3, E4, E5 JSON | `paper_values.csv` | Tables I to III | accepted (tooling) |
 
 All output paths are under `outputs/aggregate/` unless shown otherwise. E1 to
 E5 and S1 need the SHAPE pickle; DEAP needs the DEAP release. Run times are in
@@ -49,7 +49,7 @@ paper. It is not a deviation from the subject-grouped SHAPE protocol.
 
 Every accepted experiment was run by the author for the camera-ready, and its
 output is committed. "Not re-run" elsewhere in these docs refers only to the
-modernization sessions, which had no access to the restricted data. It never
+post-acceptance checks, which had no access to the restricted data. It never
 means an experiment was not run.
 
 | ID | Output committed | Evidence that it ran and reproduces (historical) | Tests in this repository |
@@ -70,8 +70,8 @@ means an experiment was not run.
 | Fig. 3 `fig_impute_subj.pdf` | `analysis/make_fig_subject_level.py` | `e2_trainonly_pca_fills.json`, `e5_controls.json` | no |
 | Fig. 4 `fig_deap_aug.pdf` | `analysis/make_fig_deap_aug.py` | `deap_replication_v2.json`, `e3_eegnet_signal.json` | no |
 
-The committed figures are frozen. Do not regenerate them (`CLAUDE.md`, Figure
-policy).
+The committed figures are frozen. Do not regenerate them (`docs/BASELINE.md`, Rules,
+Figures).
 
 ## Superseded and legacy outputs
 
@@ -81,13 +81,13 @@ policy).
 | `deap_replication.json` | legacy | Replaced by `deap_replication_v2.json` |
 | `controls_extra.json`, `controls_impute.json`, `controls_impute2.json`, `controls_raw.json`, `controls_stats.json`, `controls_v2.json`, `controls_summary.csv` | legacy | No committed script (A5) |
 | `eegnet.json`, `eegnet_aug.json` | legacy | No committed script; replaced by E3 |
-| `phaseB_reproduction_summary.csv` | legacy | No committed script. Its rows `A1_clean_globalPCA` (0.4626) and `A1_clean_foldlocalPCA` (0.4652) are the per-fold means quoted in `CLAUDE.md`, PCA protocol |
+| `phaseB_reproduction_summary.csv` | legacy | No committed script. Its rows `A1_clean_globalPCA` (0.4626) and `A1_clean_foldlocalPCA` (0.4652) are the per-fold means quoted in `docs/BASELINE.md`, Rules, PCA protocol |
 
 Keep all of these. They are provenance.
 
 ## Adding an experiment after acceptance
 
-The convention below was approved in the modernization plan and first used by
+The convention below was set after acceptance and first used by
 X01-2026-11. No tooling enforces it for new experiments.
 `tests/test_x01_extension.py` checks, for X01 only, that the default output
 directory is `outputs/extensions/X01-2026-11/` and, on synthetic files, that
@@ -104,9 +104,9 @@ the output JSON holds no subject identifier of the included subjects.
 5. Add a row to an "Extension experiments" table in this file with status
    `extension` and one of: `unverified`, `reproduced once`, `independently
    reproduced`.
-6. Record the decision to run it, and its outcome, in the memory journal.
+6. Record the decision to run it, and its outcome, in this registry.
 7. Protocol changes (for example leave-one-subject-out, a different seed set,
-   classifier, or scaler) need explicit author approval first (`CLAUDE.md`,
+   classifier, or scaler) need explicit author approval first (`docs/BASELINE.md`, Rules,
    Validation protocol).
 
 ## Extension experiments
@@ -116,7 +116,7 @@ These are not part of the accepted paper. Verification status is one of:
 
 | ID | Question | Code | Output | Status |
 |---|---|---|---|---|
-| X01-2026-11 | Does the reservoir's balanced accuracy depend on the per-epoch z-scoring of its input? Four scalings (A epoch z-score, B pre-stimulus SD, C none, D post-stimulus z-score) by four encoders (R1 accepted reservoir, R2 the same reservoir stopped at stimulus onset, P pre-stimulus channel means, E ERP windows) under the accepted protocol, with a reproduction check against the paper's `X_ds` first and a within-subject permutation null | `experiments/X01-2026-11/run_x01.py` at commit `7532153`; needs `SHAPE_RAW_DIR` and `ARSPI_SHAPE_FEATURES`. On 2026-12-02 the excluded subject ID and the raw-file pattern were moved out of the code into `X01_EXCLUDED_SUBJECTS` and `X01_RAW_FILE_REGEX`, and the ID was redacted from the output JSON. Selection logic and every result value are unchanged | `outputs/extensions/X01-2026-11/x01_scaling.json` | **run 2026-11-22 on the SHAPE data (211 subjects, 633 observations); reproduced once**: a second run from the same commit, on the same machine and in the same session, gave an output identical in every value. Not independently reproduced. See the summary below |
+| X01-2026-11 | Does the reservoir's balanced accuracy depend on the per-epoch z-scoring of its input? Four scalings (A epoch z-score, B pre-stimulus SD, C none, D post-stimulus z-score) by four encoders (R1 accepted reservoir, R2 the same reservoir stopped at stimulus onset, P pre-stimulus channel means, E ERP windows) under the accepted protocol, with a reproduction check against the paper's `X_ds` first and a within-subject permutation null | `experiments/X01-2026-11/run_x01.py` at commit `7532153`; needs `SHAPE_RAW_DIR` and `ARSPI_SHAPE_FEATURES`. On 2026-12-02 the excluded subject ID and the raw-file pattern were moved out of the code into `X01_EXCLUDED_SUBJECTS` and `X01_RAW_FILE_REGEX`, and the ID was redacted from the output JSON. Selection logic and every result value are unchanged | `outputs/extensions/X01-2026-11/x01_scaling.json` | **run 2026-11-22 on the SHAPE data (211 subjects, 633 observations); reproduced once**: a second run from the same commit, on the same machine and the same day, gave an output identical in every value. Not independently reproduced. See the summary below |
 
 ### X01-2026-11 summary (new result, not part of the accepted paper)
 

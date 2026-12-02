@@ -33,7 +33,7 @@ def test_accepted_implementation_unchanged(root):
 
     This test is expected to fail when an approved, behavior-preserving refactor
     lands. At that point regenerate implementation.sha256 in the same commit and
-    record the equivalence evidence in the memory journal (docs/BASELINE.md).
+    record the equivalence evidence (docs/BASELINE.md).
     """
     assert _check(root, "implementation.sha256") == []
 
@@ -47,19 +47,18 @@ def test_no_restricted_file_types_tracked(root):
     banned = (".pkl", ".pickle", ".mat", ".npy", ".npz", ".dat", ".edf", ".bdf", ".fif", ".set")
     assert [f for f in out.stdout.splitlines() if f.lower().endswith(banned)] == []
     # Raw SHAPE epochs are plain .txt files, so the extension list alone does not cover them.
-    # The only tracked .txt file is the harness phrase list.
-    assert [f for f in out.stdout.splitlines() if f.lower().endswith(".txt")] == ["harness/forbidden_phrases.txt"]
+    assert [f for f in out.stdout.splitlines() if f.lower().endswith(".txt")] == []
 
 
 @pytest.mark.parametrize(
     "name, expected",
     [
-        ("e5_controls.json", (0.487, 0.447, 0.523)),             # train-only PCA (CLAUDE.md)
+        ("e5_controls.json", (0.487, 0.447, 0.523)),             # train-only PCA (docs/BASELINE.md, Rules)
         ("subject_bootstrap_reanalysis.json", (0.485, 0.447, 0.521)),  # pooled PCA sensitivity
     ],
 )
 def test_pca_statement_matches_outputs(aggregate, name, expected):
-    """The two reservoir values quoted in CLAUDE.md, 'PCA protocol and language'."""
+    """The two reservoir values quoted in docs/BASELINE.md, Rules (PCA statement)."""
     d = aggregate(name)
     if name == "e5_controls.json":
         r = d["clean_metrics"]["Reservoir"]
@@ -82,7 +81,7 @@ def test_cross_script_consistency(aggregate):
     # reservoir, 30% signal-level removal: E1 (rho 0.9), E4, E5 (BSC6 arm)
     assert (e1["signal"]["BA"] == e4["remove_0.3"]["Reservoir"]["BA"]
             == e5["temporal_binning"]["signal30"]["BSC6"]["BA"])
-    # memory entry #29: for band power and ERP-window, signal-level removal equals zero-fill
+    # for band power and ERP-window, signal-level removal equals zero-fill
     for name in ("Band-power", "ERP-window"):
         assert e4["remove_0.3"][name]["BA"] == e2["dropout_30"]["zero"][name]["drop_BA"]
         for lvl in ("10", "30", "50"):

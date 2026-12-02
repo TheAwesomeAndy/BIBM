@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Enforce the author's standing wording rules on the paper (memory journal entry #16).
+"""Enforce the author's standing wording rules on the paper.
 
 Banned in the title and in the prose (abstract through conclusion, including figure and
 table captions; the bibliography is not scanned): 'observable', 'characterization' /
 'characterize', 'audit', 'behavior', 'response', 'metric'; 'robustness' is banned in the
-title only. The harness's repo-wide phrase gate (scripts/check_forbidden_phrases.py) is not
-used for these because it also scans reference titles, code, and documentation, where these
-common words are legitimate.
+title only. Only the paper's prose is scanned: reference titles, code, and documentation are
+not, because these common words are legitimate there.
 
 Usage: python analysis/check_author_wording.py [manuscript/main_bibm2026.tex]
 Exit status 1 if any banned word is present.

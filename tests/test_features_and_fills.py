@@ -46,7 +46,7 @@ def test_bandpower_definition(synth):
 
 
 def test_silent_channel_features_are_zero():
-    """Memory entry #29: a flat trace has zero band power and zero window means."""
+    """A flat trace has zero band power and zero window means."""
     z = np.zeros((1, 256, 34))
     assert not E2S.bandpower_all(z).any() and not E2S.erp_all(z).any()
 

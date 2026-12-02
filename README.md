@@ -102,9 +102,8 @@ None of these is needed to run anything here.
 | `outputs/aggregate/` | aggregate, de-identified results of the accepted paper (frozen) |
 | `experiments/`, `outputs/extensions/` | post-acceptance extensions, **not part of the accepted paper** |
 | `tests/`, `pyproject.toml`, `Makefile`, `.github/` | test suite, pinned dependencies, CI |
-| `docs/` | baseline definition, research map, experiment registry, reproducibility, code audits |
-| `scripts/`, `papercheck/`, `harness/`, `tools/`, `makefiles/`, `playbooks/`, `.claude/` | research harness used while writing the paper |
+| `docs/` | baseline definition and rules, research map, experiment registry, reproducibility, code audit |
 
-## For maintainers and AI agents
+## Maintainer
 
-Repository maintained by Andrew A. Lane. Start with `AGENTS.md`, then `CLAUDE.md`. The accepted baseline and how to check it are in `docs/BASELINE.md`. Harness provenance and project overrides are in `docs/HARNESS_OVERRIDES.md`.
+Repository maintained by Andrew A. Lane. The accepted baseline, the rules for working on it, and how to check it are in `docs/BASELINE.md`.
