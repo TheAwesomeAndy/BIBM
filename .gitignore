@@ -27,9 +27,10 @@ clinical/
 *SHAPE*
 
 # Harness run outputs (ephemeral, regenerated each run).
-# The memory journal (harness/memory/memory.jsonl) is intentionally NOT
-# ignored: it is durable, reviewable project knowledge that should be
-# versioned. Only per-run history and generated reports are ignored.
+# The memory journal is kept out of the public repository (author decision,
+# 2026-12-02); the author holds it privately.
+harness/memory/memory.jsonl
+# Per-run history and generated reports are ignored too.
 harness/reports/*.json
 harness/reports/*.jsonl
 harness/reports/*.log

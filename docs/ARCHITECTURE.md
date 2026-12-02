@@ -108,7 +108,7 @@ Current gate status, including two gates that fail for known reasons, is in
 
 | Source | Holds | Authority |
 |---|---|---|
-| `harness/memory/memory.jsonl` | Decisions, lessons, open questions, in time order | The single record of *why*. Other docs link to entries by `#id` and do not restate them |
+| `harness/memory/memory.jsonl` (private, not in the public repository since 2026-12-02) | Decisions, lessons, open questions, in time order | The single record of *why*. Other docs link to entries by `#id` and do not restate them |
 | `docs/CODE_AUDIT.md` | Camera-ready audit findings A1 to A21 and reproduction anchors | Historical record, dated 2026-10-01 |
 | `analysis/README.md` | Paper element to script to output map, run order | Authoritative for the accepted paper |
 | `docs/EXPERIMENT_REGISTRY.md` | Per-experiment parameters, outputs, status | Index over the above, plus extension rules |
