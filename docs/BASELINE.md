@@ -8,7 +8,7 @@ to prove it has not moved.
 - Paper: A. Lane, W. Tang, and B. Nelson, "On the Edge of Stability: Spiking
   Reservoir State-Space Encoding of Affective EEG," 2026 IEEE International
   Conference on Bioinformatics and Biomedicine (BIBM), Dallas, TX, 2026.
-- Accepted (Doctoral Forum, S60204). The camera-ready version has been submitted.
+- Accepted (paper S60204). The camera-ready version has been submitted.
 - Baseline commit: `1667277e43b51e3cc2b88d2ef99ef265c8441dbc` (merge of PR #41).
 - Lineage: the paper isolates the temporal encoding stage of ARSPI-Net (LISAT
   2023 and 2024 papers, cited in the manuscript as `lane2023arspi` and

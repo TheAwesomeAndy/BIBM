@@ -1,4 +1,4 @@
-# Paper analysis code (BIBM 2026 Doctoral Forum, paper S60204)
+# Paper analysis code (IEEE BIBM 2026, paper S60204)
 
 This folder holds the code that produces every number, table, and figure in
 `manuscript/main_bibm2026.tex`.

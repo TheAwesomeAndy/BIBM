@@ -2,7 +2,7 @@
 
 Andrew A. Lane, Wendy Tang (Department of Electrical and Computer Engineering, Stony Brook University) and Brady D. Nelson (Department of Psychology, Stony Brook University).
 
-**Accepted** at the 2026 IEEE International Conference on Bioinformatics and Biomedicine (BIBM), Doctoral Forum, paper S60204. This repository holds the analysis code, aggregate results and accepted manuscript.
+**Accepted** at the 2026 IEEE International Conference on Bioinformatics and Biomedicine (BIBM), paper S60204. This repository holds the analysis code, aggregate results and accepted manuscript.
 
 **At a glance.** On the SHAPE cohort (211 subjects, three affective conditions, 34 channels, subject-grouped CV), a trained EEGNet reaches balanced accuracy 0.731 [0.701, 0.763] and an ERP-window representation 0.629 [0.597, 0.660]. The fixed spiking reservoir used here is a *scoring-analysis reference, not a proposed method* (0.487 [0.447, 0.523]; interval overlaps band power). The main result is methodological: at 30% electrode dropout, switching from zero-fill to train-mean fill raises ERP-window BA by +0.042 [+0.011, +0.074] and halves the measured ERP-window lead over the reservoir (+0.049 vs +0.092 to +0.107 under in-distribution fills). The same fill-rule effect appears on DEAP (band power at 30% dropout: 0.540 zero-fill vs 0.621 mean fill; clean 0.639).
 
