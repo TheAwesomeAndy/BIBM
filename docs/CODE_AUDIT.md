@@ -1,8 +1,8 @@
 # Camera-ready code audit (2026-10-01)
 
 Scope: every script that produces a number, table, or figure in
-`manuscript/main_bibm2026.tex`, and the methods text that describes them. Paper: BIBM 2026 Doctoral
-Forum S60204 (accepted), camera-ready revision.
+`manuscript/main_bibm2026.tex`, and the methods text that describes them. Paper: IEEE BIBM 2026,
+S60204 (accepted), camera-ready revision.
 
 Section 1 was removed on 2026-12-02. Section numbers are kept so that references to them stay valid.
 

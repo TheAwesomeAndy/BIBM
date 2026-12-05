@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Camera-ready experiments E1 and E2 (BIBM 2026 Doctoral Forum, reviewer response).
+"""Camera-ready experiments E1 and E2 (IEEE BIBM 2026, reviewer response).
 
 E1 - spectral-radius sweep. The recurrent matrix W is rescaled to rho in RHO_GRID
      (rho = 0 removes recurrence: a feedforward LIF layer). For each rho the BSC6
