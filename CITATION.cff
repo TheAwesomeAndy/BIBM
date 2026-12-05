@@ -9,7 +9,7 @@ authors:
     given-names: Wendy
   - family-names: Nelson
     given-names: Brady D.
-repository-code: "https://github.com/TheAwesomeAndy/BIBM"
+repository-code: "https://github.com/TheAwesomeAndy/On-the-edge-of-stability-bibm"
 license: MIT
 preferred-citation:
   type: conference-paper
